@@ -8,6 +8,14 @@ CREATE TABLE `university_db`.`estudiantes` (
   UNIQUE INDEX `estudiantes_id_UNIQUE` (`estudiantes_id` ASC) VISIBLE,
   UNIQUE INDEX `estudiantes_email_UNIQUE` (`estudiantes_email` ASC) VISIBLE);
 
+CREATE TABLE `university_db`.`profesores` (
+  `profesores_id` INT NOT NULL AUTO_INCREMENT,
+  `profesores_nombre` VARCHAR(90) NOT NULL,
+  `profesores_email` VARCHAR(100) NOT NULL,
+  PRIMARY KEY (`profesores_id`),
+  UNIQUE INDEX `profesores_id_UNIQUE` (`profesores_id` ASC) VISIBLE,
+  UNIQUE INDEX `profesores_email_UNIQUE` (`profesores_email` ASC) VISIBLE);
+
 CREATE TABLE `university_db`.`cursos` (
   `cursos_id` INT NOT NULL AUTO_INCREMENT,
   `cursos_nombre` VARCHAR(100) NOT NULL,
@@ -21,14 +29,6 @@ CREATE TABLE `university_db`.`cursos` (
     REFERENCES `university_db`.`profesores` (`profesores_id`)
     ON DELETE CASCADE
     ON UPDATE NO ACTION);
-
-CREATE TABLE `university_db`.`profesores` (
-  `profesores_id` INT NOT NULL AUTO_INCREMENT,
-  `profesores_nombre` VARCHAR(90) NOT NULL,
-  `profesores_email` VARCHAR(100) NOT NULL,
-  PRIMARY KEY (`profesores_id`),
-  UNIQUE INDEX `profesores_id_UNIQUE` (`profesores_id` ASC) VISIBLE,
-  UNIQUE INDEX `profesores_email_UNIQUE` (`profesores_email` ASC) VISIBLE);
 
 CREATE TABLE `university_db`.`calificaciones` (
   `calificaciones_id` INT NOT NULL AUTO_INCREMENT,
