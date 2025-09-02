@@ -164,7 +164,7 @@ FROM calificaciones ca
 JOIN cursos cu
 ON ca.calificaciones_cursos_id = cu.cursos_id
 GROUP BY cu.cursos_nombre
-ORDER BY media ASC
+ORDER BY media ASC;
 
 -- Finding which student and professor have the most courses in common
 SELECT p.profesores_nombre, e.estudiantes_nombre, COUNT(*) AS cursos_comun
@@ -176,4 +176,4 @@ ON ca.calificaciones_cursos_id = cu.cursos_id
 JOIN profesores p
 ON cu.cursos_profesores_id = p.profesores_id
 GROUP BY p.profesores_nombre, e.estudiantes_nombre
-ORDER BY cursos_comun DESC
+ORDER BY cursos_comun DESC;
